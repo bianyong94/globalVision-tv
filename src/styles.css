@@ -1,0 +1,670 @@
+:root {
+  color-scheme: dark;
+  font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --bg: #070b16;
+  --card: #131a2f;
+  --card-2: #1a2542;
+  --text: #e6edf8;
+  --muted: #9eb0d4;
+  --focus: #30d6ff;
+  --active: #00d084;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: radial-gradient(
+    circle at 20% 20%,
+    #0f1c40,
+    #070b16 42%,
+    #04060c 100%
+  );
+  color: var(--text);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ================= 布局基础 ================= */
+.tv-shell {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.tv-topbar {
+  padding: 24px 36px 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand {
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.hint {
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.tv-nav {
+  padding: 8px 36px 16px;
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+}
+
+.nav-item {
+  background: #0f162c;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  padding: 10px 18px;
+  font-size: 18px;
+  color: #bdd1f8;
+}
+
+.nav-item.active {
+  background: #1b2a52;
+  color: #fff;
+}
+
+.tv-main {
+  flex: 1;
+  padding: 0 36px 36px;
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.page.wide {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 24px;
+}
+
+.page.wide .section {
+  margin-bottom: 0;
+}
+
+/* ================= 首页 Hero 区域 ================= */
+.hero {
+  position: relative;
+  height: 280px;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #0e1629;
+}
+
+.hero-bg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.6;
+}
+
+.hero-mask {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(7, 11, 22, 0.96) 0%,
+    rgba(7, 11, 22, 0.55) 45%,
+    rgba(7, 11, 22, 0.2) 100%
+  );
+}
+
+.hero-content {
+  position: absolute;
+  left: 28px;
+  top: 24px;
+  width: min(640px, 80%);
+}
+
+.hero-content h1 {
+  margin: 0 0 8px;
+  font-size: 42px;
+}
+
+.hero-content p {
+  margin: 0 0 16px;
+  color: var(--muted);
+  font-size: 18px;
+}
+
+/* ================= 列表与卡片 ================= */
+.section h2,
+.page h1 {
+  margin: 0;
+  font-size: 28px;
+}
+
+.rail {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.rail.rail-wide {
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.video-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: linear-gradient(180deg, #152042, #11172d);
+  border: 2px solid transparent;
+  border-radius: 14px;
+  padding: 10px;
+}
+
+.video-card.compact {
+  max-width: 320px;
+}
+
+.poster-wrap {
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #0a1020;
+  aspect-ratio: 2 / 3;
+}
+
+.poster-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.score {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  background: rgba(0, 0, 0, 0.7);
+  border-radius: 8px;
+  padding: 3px 8px;
+  color: #ffd84d;
+  font-weight: 700;
+}
+
+.title {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.2;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.meta {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* ================= 搜索与表单 ================= */
+.search-box {
+  display: flex;
+  gap: 10px;
+}
+
+.search-box input {
+  flex: 1;
+  font-size: 20px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 2px solid #283861;
+  background: #0e1529;
+  color: #f0f6ff;
+}
+
+.search-box button {
+  padding: 0 22px;
+  border-radius: 12px;
+  border: 2px solid transparent;
+  background: #00b677;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+/* ================= 标签组件 ================= */
+.chip-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.chip {
+  border-radius: 999px;
+  border: 2px solid #2a385b;
+  background: #111a33;
+  color: #d0ddf9;
+  padding: 10px 16px;
+  font-size: 18px;
+}
+
+.chip.active {
+  border-color: transparent;
+  background: var(--active);
+  color: #042115;
+  font-weight: 800;
+}
+
+.state {
+  color: #b4c3e4;
+  font-size: 18px;
+  padding: 10px 0;
+}
+
+.state.error {
+  color: #ff7676;
+}
+
+/* ================= 播放器核心基础样式 ================= */
+.player-box {
+  width: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 2px solid #2c3a60;
+  background: #000;
+  padding: 8px;
+  position: relative;
+  /* 增加 flex 布局，为内部 video 撑满做准备 */
+  display: flex;
+  flex-direction: column;
+}
+
+.player-box video {
+  width: 100%;
+  height: 100%; /* 放弃旧版的 max-height，让外部容器来决定它的高度 */
+  display: block;
+  background: #000;
+  border-radius: 12px;
+  object-fit: contain; /* 默认居中包含 */
+}
+
+/* 移除旧的 .player-toolbar 相关无用样式，保留提示框和全屏面板 */
+.seek-hint {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(0, 0, 0, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 12px;
+  padding: 10px 16px;
+  font-size: 18px;
+  font-weight: 700;
+  z-index: 10;
+}
+
+.fullscreen-panel {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  background: linear-gradient(
+    180deg,
+    rgba(5, 12, 26, 0.5) 0%,
+    rgba(5, 12, 26, 0.92) 55%
+  );
+  border: 1px solid rgba(130, 170, 255, 0.38);
+  border-radius: 14px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 10;
+}
+
+.player-kernel-group {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.episode-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: 8px;
+}
+
+/* ================= 详情页 Premium 高级布局 ================= */
+.premium-layout {
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.detail-hero {
+  display: flex;
+  flex-direction: row;
+  gap: 40px;
+  align-items: flex-start;
+}
+
+/* 左侧播放器占位与强制比例 */
+.hero-player {
+  flex: 0 0 65%;
+  background: #000;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  aspect-ratio: 16 / 9; /* 在这里统一控制比例，避免内部错乱 */
+  display: flex;
+  flex-direction: column;
+}
+
+/* 重置在 Premium 布局下 player-box 的特定样式，使其完美贴边 */
+.hero-player .player-box {
+  flex: 1; /* 完全填满 16:9 的外部盒子 */
+  padding: 0; /* 如果你想完全无缝贴边，可以把 padding 设为 0。如果是保留边框感，这里可删掉 */
+  border: none; /* 移除内边框，更显高级 */
+  border-radius: 0;
+}
+
+.hero-player .player-box video {
+  flex: 1; /* 强制视频标签拉伸到底部 */
+  border-radius: 0;
+}
+
+/* 右侧信息面板 */
+.hero-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.hero-info .video-title {
+  font-size: 36px;
+  font-weight: 600;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.hero-info .video-meta-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.hero-info .tag {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 14px;
+  color: #e6edf8;
+}
+
+.hero-info .tag.rating {
+  color: #ffb400;
+  font-weight: bold;
+  background: rgba(255, 180, 0, 0.15);
+}
+
+.hero-info .video-overview {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #9eb0d4;
+  margin-top: 10px;
+  display: -webkit-box;
+  -webkit-line-clamp: 10;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* 底部操作区 */
+.detail-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.section-title {
+  font-size: 20px;
+  margin: 0 0 16px 0;
+  color: #fff;
+  font-weight: 600;
+}
+
+.episode-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 10px;
+}
+
+.ep-btn {
+  border: 2px solid #2b3b64;
+  border-radius: 10px;
+  background: #0f1932;
+  color: #eaf1ff;
+  padding: 12px 8px;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.ep-btn.active {
+  background: #0cd18a;
+  color: #032015;
+  border-color: transparent;
+  font-weight: 800;
+}
+
+/* ================= 个人中心与其他 ================= */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 12px;
+}
+
+.card-item {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  background: #121a32;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  padding: 10px;
+}
+
+.card-item img {
+  width: 90px;
+  height: 120px;
+  border-radius: 8px;
+  object-fit: cover;
+  background: #0d1324;
+}
+
+.card-title {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.card-sub {
+  color: var(--muted);
+  margin-top: 4px;
+  font-size: 16px;
+}
+
+.load-more {
+  display: flex;
+  justify-content: center;
+  padding: 16px 0;
+}
+
+.profile-form input {
+  font-size: 20px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 2px solid #2a385f;
+  background: #0d1428;
+  color: #e4eefc;
+}
+
+/* ================= 认证/个人中心专属样式 ================= */
+
+/* 铺满剩余高度并居中内容 */
+.auth-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  /* 减去顶部导航栏的高度，确保在视口中绝对居中 */
+  min-height: calc(100vh - 160px);
+}
+
+/* 高级质感卡片容器 */
+.auth-card {
+  background: linear-gradient(145deg, #131a2f, #0a0f1d);
+  border: 1px solid #2a385b;
+  border-radius: 24px;
+  padding: 48px;
+  width: 100%;
+  max-width: 480px; /* 限制卡片最大宽度 */
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.auth-title {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 1px;
+}
+
+.auth-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* 专为 TV 端设计的宽大输入框 */
+.auth-input {
+  width: 100%;
+  font-size: 20px;
+  padding: 16px 20px;
+  border-radius: 12px;
+  border: 2px solid #2a385b;
+  background: #060913;
+  color: #e4eefc;
+  transition: all 0.2s ease;
+}
+
+.auth-input:focus {
+  outline: none;
+  border-color: var(--focus) !important;
+  background: #0a1122;
+  box-shadow: 0 0 0 3px rgba(48, 214, 255, 0.35);
+}
+
+.auth-input::placeholder {
+  color: #55688a;
+}
+
+/* 全宽大按钮 */
+.auth-btn {
+  width: 100%;
+  padding: 16px;
+  border-radius: 12px;
+  border: 2px solid transparent;
+  font-size: 20px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-align: center;
+}
+
+.auth-btn.primary {
+  background: var(--active);
+  color: #042115;
+}
+
+.auth-btn.danger {
+  background: #ff4757;
+  color: #fff;
+}
+
+.auth-btn:focus {
+  outline: none;
+  border-color: #fff !important;
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.2);
+  transform: scale(1.02); /* TV 端焦点放大动效 */
+}
+
+/* 切换登录/注册的文字按钮 */
+.auth-toggle {
+  background: transparent;
+  border: 2px solid transparent;
+  color: var(--muted);
+  font-size: 16px;
+  padding: 8px 24px;
+  border-radius: 99px;
+  cursor: pointer;
+  margin-top: -8px;
+  transition: all 0.2s;
+}
+
+.auth-toggle:focus {
+  outline: none;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--focus) !important;
+}
+
+/* 登录成功后的头像占位 */
+.avatar-placeholder {
+  font-size: 64px;
+  background: #060913;
+  width: 100px;
+  height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 2px solid #2a385b;
+  margin-bottom: -10px;
+}
+
+.welcome-text {
+  margin: 0;
+  font-size: 28px;
+}
+
+/* ================= TV端焦点样式 ================= */
+[data-tv-focusable="true"]:focus {
+  outline: none;
+  border-color: var(--focus) !important;
+  box-shadow: 0 0 0 3px rgba(48, 214, 255, 0.35);
+}
